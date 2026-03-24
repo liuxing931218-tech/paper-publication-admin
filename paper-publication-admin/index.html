@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>论文发表管理系统</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-root">
+      <header class="topbar" role="banner">
+        <span class="topbar-title">论文发表管理系统</span>
+      </header>
+
+      <div class="body-row">
+        <aside class="sidebar" aria-label="主导航">
+          <nav class="nav-scroll">
+            <div class="nav-group">
+              <div class="nav-label">系统管理</div>
+              <a href="#" class="nav-item is-active" data-view="org" data-title="院系/单位管理">院系/单位管理</a>
+              <a href="#" class="nav-item" data-view="user" data-title="用户管理">用户管理</a>
+              <a href="#" class="nav-item" data-view="role" data-title="角色管理">角色管理</a>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">承诺 / 声明设置</div>
+              <a href="#" class="nav-item" data-view="commit" data-title="审核承诺书">审核承诺书</a>
+              <a href="#" class="nav-item" data-view="nonsecret" data-title="非涉密声明">非涉密声明</a>
+            </div>
+            <div class="nav-group">
+              <div class="nav-label">基础数据管理</div>
+              <a href="#" class="nav-item" data-view="journal" data-title="期刊管理">期刊管理</a>
+              <a href="#" class="nav-item" data-view="project" data-title="项目库管理">项目库管理</a>
+              <a href="#" class="nav-item" data-view="scholar" data-title="学者库管理">学者库管理</a>
+            </div>
+          </nav>
+        </aside>
+
+        <div class="main-wrap">
+          <main class="main">
+            <header class="page-header">
+              <h1 id="page-title">院系/单位管理</h1>
+            </header>
+
+            <!-- 院系/单位管理 -->
+            <section class="card panel is-visible" data-panel="org" aria-labelledby="page-title">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item">
+                      <label for="filter-org-name">院系/单位名称</label>
+                      <input id="filter-org-name" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-org-leader">负责人</label>
+                      <input id="filter-org-leader" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btn-org-query">查询</button>
+                    <button type="button" class="btn" id="btn-org-reset">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn">批量导入</button>
+                    <button type="button" class="btn">导出</button>
+                    <button type="button" class="btn btn-primary" data-open-form="org">新增</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="table-org">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>院系/单位名称</th>
+                      <th>院系/单位编号</th>
+                      <th>类型</th>
+                      <th>负责人</th>
+                      <th>联系方式</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row>
+                      <td class="num">1</td>
+                      <td>文学院</td>
+                      <td>YX-001</td>
+                      <td>院系</td>
+                      <td>王某某</td>
+                      <td>010-0000-1001</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="org-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该院系/单位记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                    <tr data-row>
+                      <td class="num">2</td>
+                      <td>交叉科学研究院</td>
+                      <td>KY-203</td>
+                      <td>科研单位</td>
+                      <td>张某某</td>
+                      <td>010-0000-2003</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="org-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该院系/单位记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                    <tr data-row>
+                      <td class="num">3</td>
+                      <td>科学技术处</td>
+                      <td>ZN-009</td>
+                      <td>院系</td>
+                      <td>李某某</td>
+                      <td>sci@univ.edu.cn</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="org-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该院系/单位记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 用户管理 -->
+            <section class="card panel" data-panel="user">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item">
+                      <label for="filter-user-no">工号</label>
+                      <input id="filter-user-no" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-user-name">姓名</label>
+                      <input id="filter-user-name" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-user-dept">单位/院系</label>
+                      <select id="filter-user-dept">
+                        <option value="">全部</option>
+                        <option>文学院</option>
+                        <option>科学技术处</option>
+                        <option>交叉科学研究院</option>
+                      </select>
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-user-status">账号状态</label>
+                      <select id="filter-user-status">
+                        <option value="">全部</option>
+                        <option>正常</option>
+                        <option>已停用</option>
+                      </select>
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-user-role">角色</label>
+                      <select id="filter-user-role">
+                        <option value="">全部</option>
+                        <option>院系秘书</option>
+                        <option>审核员</option>
+                        <option>系统管理员</option>
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn">批量导入</button>
+                    <button type="button" class="btn btn-primary" data-open-form="user">新增</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>工号</th>
+                      <th>姓名</th>
+                      <th>单位/院系</th>
+                      <th>账号状态</th>
+                      <th>角色</th>
+                      <th>数据范围</th>
+                      <th>手机号</th>
+                      <th>邮箱</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>201198</td>
+                      <td>陈某</td>
+                      <td>文学院</td>
+                      <td><span class="tag tag-success">正常</span></td>
+                      <td>院系秘书</td>
+                      <td>文学院</td>
+                      <td>138****1001</td>
+                      <td>chen@univ.edu.cn</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="user-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该用户吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">停用</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="num">2</td>
+                      <td>305622</td>
+                      <td>刘某</td>
+                      <td>科学技术处</td>
+                      <td><span class="tag tag-danger">已停用</span></td>
+                      <td>审核员</td>
+                      <td>全校</td>
+                      <td>139****2002</td>
+                      <td>liu@univ.edu.cn</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="user-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该用户吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">启用</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 角色管理 -->
+            <section class="card panel" data-panel="role">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item filter-item-wide">
+                      <label for="filter-role-kw">关键词</label>
+                      <input id="filter-role-kw" type="search" class="search-input" placeholder="角色名称、描述…" />
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn btn-primary" data-open-form="role">新增角色</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>角色名称</th>
+                      <th>角色描述</th>
+                      <th>审核员级别</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>系统管理员</td>
+                      <td>系统参数与基础数据维护</td>
+                      <td>非审核员</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="role-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该角色吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">该角色人员</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="num">2</td>
+                      <td>期刊审核员</td>
+                      <td>期刊与论文审核流程</td>
+                      <td>普通审核员</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="role-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该角色吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">该角色人员</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 审核承诺书 -->
+            <section class="card panel" data-panel="commit">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item filter-item-wide">
+                      <label for="filter-commit-name">承诺书名称</label>
+                      <input id="filter-commit-name" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-commit-status">承诺书状态</label>
+                      <select id="filter-commit-status">
+                        <option value="">全部</option>
+                        <option>启用</option>
+                        <option>停用</option>
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn btn-primary" data-open-form="commit">新增</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="table-commit">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>承诺书名称</th>
+                      <th>承诺书状态</th>
+                      <th>创建人</th>
+                      <th>创建时间</th>
+                      <th>更新人</th>
+                      <th>更新时间</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>论文发表审核承诺书（2025）</td>
+                      <td><span class="tag tag-success">启用</span></td>
+                      <td>管理员</td>
+                      <td>2025-01-10 09:30</td>
+                      <td>管理员</td>
+                      <td>2025-02-01 14:20</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="commit-edit-e" data-commit-enabled="1">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该承诺书吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">停用</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="num">2</td>
+                      <td>论文发表审核承诺书（2024）</td>
+                      <td><span class="tag tag-muted">停用</span></td>
+                      <td>管理员</td>
+                      <td>2024-06-01 10:00</td>
+                      <td>管理员</td>
+                      <td>2024-12-15 11:00</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="commit-edit-d" data-commit-enabled="0">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该承诺书吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">启用</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 非涉密声明 -->
+            <section class="card panel" data-panel="nonsecret">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item filter-item-wide">
+                      <label for="filter-ns-name">声明名称</label>
+                      <input id="filter-ns-name" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-ns-status">声明状态</label>
+                      <select id="filter-ns-status">
+                        <option value="">全部</option>
+                        <option>启用</option>
+                        <option>停用</option>
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn btn-primary" data-open-form="nonsecret">新增</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="table-nonsecret">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>声明名称</th>
+                      <th>声明状态</th>
+                      <th>创建人</th>
+                      <th>创建时间</th>
+                      <th>更新人</th>
+                      <th>更新时间</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>非涉密声明（通用版）</td>
+                      <td><span class="tag tag-success">启用</span></td>
+                      <td>管理员</td>
+                      <td>2025-02-20 08:00</td>
+                      <td>管理员</td>
+                      <td>2025-03-01 16:00</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="nonsecret-edit-e" data-nsecret-enabled="1">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该声明吗？删除后不可恢复。">删除</button>
+                        <button type="button" class="btn btn-sm">停用</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 期刊管理 -->
+            <section class="card panel" data-panel="journal">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item">
+                      <label for="fj-title">期刊标题</label>
+                      <input id="fj-title" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-issn">ISSN</label>
+                      <input id="fj-issn" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-cn">CN</label>
+                      <input id="fj-cn" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-pub">出版社</label>
+                      <input id="fj-pub" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-scope">隶属范围</label>
+                      <select id="fj-scope">
+                        <option value="">全部</option>
+                        <option>三高期刊</option>
+                        <option>普通期刊</option>
+                        <option>预警期刊</option>
+                        <option>黑名单</option>
+                      </select>
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-dept">推荐院系</label>
+                      <select id="fj-dept">
+                        <option value="">全部</option>
+                        <option>文学院</option>
+                        <option>理学院</option>
+                        <option>工学院</option>
+                      </select>
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-datasource">数据来源</label>
+                      <select id="fj-datasource">
+                        <option value="">全部</option>
+                        <option>JCR</option>
+                        <option>中科院分区</option>
+                        <option>校内维护</option>
+                      </select>
+                    </div>
+                    <div class="filter-item">
+                      <label for="fj-opsource">操作来源</label>
+                      <select id="fj-opsource">
+                        <option value="">全部</option>
+                        <option>单篇新增</option>
+                        <option>批量导入</option>
+                        <option>系统对接</option>
+                      </select>
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn">批量导入</button>
+                    <button type="button" class="btn">导出</button>
+                    <button type="button" class="btn btn-primary" data-open-form="journal">新增</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>期刊标题</th>
+                      <th>PISSN</th>
+                      <th>EISSN</th>
+                      <th>出版社</th>
+                      <th>隶属范围</th>
+                      <th>推荐院系</th>
+                      <th>数据来源</th>
+                      <th>操作来源</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>Journal of Example Studies</td>
+                      <td>1234-5678</td>
+                      <td>1234-567X</td>
+                      <td>Example Press</td>
+                      <td>三高期刊</td>
+                      <td>文学院</td>
+                      <td>JCR</td>
+                      <td>单篇新增</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="journal-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该期刊记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="num">2</td>
+                      <td>国内学术期刊</td>
+                      <td>11-2222</td>
+                      <td>—</td>
+                      <td>某出版社</td>
+                      <td>普通期刊</td>
+                      <td>工学院</td>
+                      <td>校内维护</td>
+                      <td>批量导入</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="journal-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该期刊记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 项目库 -->
+            <section class="card panel" data-panel="project">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item">
+                      <label for="filter-proj-no">项目编号</label>
+                      <input id="filter-proj-no" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item filter-item-wide">
+                      <label for="filter-proj-name">项目名称</label>
+                      <input id="filter-proj-name" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-proj-lead">项目负责人</label>
+                      <input id="filter-proj-lead" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn">批量导入</button>
+                    <button type="button" class="btn">导出</button>
+                    <button type="button" class="btn btn-primary" data-open-form="project">新增项目</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>项目编号</th>
+                      <th>项目名称</th>
+                      <th>负责人</th>
+                      <th>成员</th>
+                      <th>经费</th>
+                      <th>数据来源</th>
+                      <th>操作来源</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>NSFC-52270100</td>
+                      <td>示例基础研究项目</td>
+                      <td>赵某</td>
+                      <td>钱某、孙某</td>
+                      <td>48 万元</td>
+                      <td>国自科</td>
+                      <td>系统对接</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="project-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该项目吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 学者库 -->
+            <section class="card panel" data-panel="scholar">
+              <div class="card-toolbar-split">
+                <div class="query-zone">
+                  <div class="zone-title">查询条件</div>
+                  <div class="filter-bar">
+                    <div class="filter-item">
+                      <label for="filter-sch-name">姓名</label>
+                      <input id="filter-sch-name" type="search" class="search-input" placeholder="中文或外文" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-sch-orcid">ORCID</label>
+                      <input id="filter-sch-orcid" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-sch-brid">BRID</label>
+                      <input id="filter-sch-brid" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <div class="filter-item">
+                      <label for="filter-sch-org">机构</label>
+                      <input id="filter-sch-org" type="search" class="search-input" placeholder="请输入" />
+                    </div>
+                    <button type="button" class="btn btn-primary">查询</button>
+                    <button type="button" class="btn">重置</button>
+                  </div>
+                </div>
+                <div class="action-zone">
+                  <span class="action-zone-label">操作</span>
+                  <div class="action-zone-btns">
+                    <button type="button" class="btn">导出</button>
+                  </div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="num">序号</th>
+                      <th>中文姓名</th>
+                      <th>英文姓名</th>
+                      <th>单位</th>
+                      <th>BRID</th>
+                      <th>学工号</th>
+                      <th>ORCID</th>
+                      <th>邮箱</th>
+                      <th>数据来源</th>
+                      <th>操作来源</th>
+                      <th class="actions">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="num">1</td>
+                      <td>周某</td>
+                      <td>Zhou Mou</td>
+                      <td>文学院</td>
+                      <td>BRID-2025-0001</td>
+                      <td>201198</td>
+                      <td>0000-0002-0000-0001</td>
+                      <td>zhou@univ.edu.cn</td>
+                      <td>人事同步</td>
+                      <td>单篇新增</td>
+                      <td class="actions">
+                        <button type="button" class="btn btn-sm" data-open-form="scholar-edit">编辑</button>
+                        <button type="button" class="btn btn-sm btn-danger" data-confirm-delete data-confirm-msg="确定删除该学者记录吗？删除后不可恢复。">删除</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <!-- 通用表单弹窗 -->
+    <div id="modal-generic" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="modal" role="document">
+        <div class="modal-header">
+          <h2 id="modal-title">标题</h2>
+          <button type="button" class="modal-close" data-close-modal aria-label="关闭">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-body-inner"></div>
+        </div>
+        <div class="modal-footer" id="modal-footer-wrap">
+          <div id="modal-footer-inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
